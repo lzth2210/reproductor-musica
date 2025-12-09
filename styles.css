@@ -1,0 +1,120 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+:root{
+    --blanco: rgba(225, 225, 225, 1); /*para definir variables en css, esta genial, con root, dos guines, el nombre y el valor*/
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Nunito", sans-serif;;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    min-height: 100vh; /*importante para que todo se cuadre en la pantalla*/
+    align-items: center; /*IMPORTANTE: align items center no sa si no hay una altuma minima establecida, ponerla de una hace que no pase nada y vuelve la linea inutil*/
+    width: 100%;
+    background: url(img/fondo.jpg);
+    background-repeat: no-repeat;
+    background-size: cover; /*esto hace que se adapte a la ventana y crezca con ella, muy bueno para responsive*/
+    backdrop-filter: blur(0px); /*esto da borrosidad a la imagen de fondo, en este caso es 0, pero al aumentar se hace mas borrosa*/
+    -webkit-backdrop-filter: blur(0px);
+}
+
+body::before{ /* con esto podemos poner una capa de color encima de, osea, poner algo encima del body y sus elementos, por eso el ::before*/
+    content: ''; /*es un elemento sin nada, pero si queremos que algo cubra, pues debe haber 'algo'*/
+    position: absolute; /*sirve para usar los valores top, bottom, left y right, TODO: buscar mas sobre las posiciones*/
+    background-color: rgba(0, 0, 0, .4);
+    top: 0; /*con este top, bottom, right y lef indicamoa de donde a donde va este elemento, por ejemplo, top 0 es arriba del todo sin margenes, entonces toma desde ahi*/
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+}
+
+body > *{ /*que tenga prioridad sobre los predeterminados*/
+    position: relative;
+    z-index: 2; /*asi los elementos no quedan inutilizables bajo el 'algo' del ::before, si no se pone los elementos quedan bajo ese algo y quedan inutilizables*/
+}
+
+.reproductor-musica{
+    display: flex; /*esto los pone en fila, por eso se especifica en que direccion con el flexdirection*/
+    flex-direction: column;
+    justify-content: center; /*como justificar en word, que se extienda uniformemente*/
+    align-items: center; /*esta como comprobación*/
+    color: var(--blanco); /*asi se usan las variables*/
+    width: 400px; /*ancho del cuadro en el que estan nuestros elementos*/
+    padding: 10px 30px;
+    border-radius: 20px;
+    background-color: rgba(225, 225, 225, .15); /*color de ese  cuadro de contencion (por decirle de algun modo)*/
+}
+
+.reproductor-musica h1{
+    font-size: 1.5rem; /*unidades relativas, depende de la fuente, y funciona como un multiplicador, ej: la fuente es de 18px, 2rem es ese 18 por dos, 1rem es el valor predeterminado*/
+    font-weight: 600;
+    line-height: 1.6; /*como un espacio?*/
+}
+
+.reproductor-musica p{
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: .6; /*opacidad del texto (pq estamos trabajando con un p)*/
+}
+
+#progreso{ /**para los id's se llaman con #*/
+    appearance: none; /*quita los etilos por defecto del input que tenemos, no se porque es rojo, sera por el color de acento que tengo en el pc?*/
+    -webkit-appearance: none;
+    width: 100%; /*toma el espacio de ancho de su contenedor*/
+    height: 7px; /*grosor de la barra*/
+    background: rgba(165, 165, 165, .4); /*color de fondo de la barra*/
+    border-radius: 4px;
+    margin: 30px 0 20px; /*margen arriba, lados, y abajo*/
+    cursor: pointer;
+}
+
+#progreso::-webkit-slider-thumb{
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(165, 165, 165, .9);
+    width: 13px; /*tamaño del circulo*/
+    aspect-ratio: 1/1; /*con esto sera un buen cuadrado*/
+    border-radius: 50%; /*sera un circulo*/
+    outline: 2px solid var(--blanco); /*borde externo, contorno literalmente, se hace fuera del elemento y no lo afecta*/
+    box-shadow: 0 6px 10px rgba(0, 0, 0, .7); /*sombra, lados, abajo, difuminacion y color*/
+}
+
+.controles{
+    display: flex;
+    justify-content: center;
+}
+
+.controles button{
+    width: 50px; /*ancho, esto de hecho es para determinar un tamaño general, ya que el aspect ratio lo hace cuadrado*/
+    aspect-ratio: 1/1;
+    margin: 20px; /*para dar espacio entre elementos*/
+    background: rgba(165, 165, 165, .3);
+    color: var(--blanco); /*los iconos que sacamos de boostrap funcionan como si fueran texto, por ende se modifican con propiedades de texto*/
+    border-radius: 50%;
+    border: 1px solid var(--blanco);
+    outline: 0;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, .7);
+    cursor: pointer;
+    transition: .2s ease-in-out;
+}
+
+.controles .control:hover{
+    transform: scale(1.2); /*cuando se le pasa el mose encima escala, bastante util para modificar el tamaño rapidamente*/
+}
+
+.controles .IconoControl{
+    transform: scale(1.3);
+}
+
+.controles .IconoControl:hover{
+    transform: scale(1.5);
+}
