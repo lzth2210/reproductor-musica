@@ -10,6 +10,17 @@ const botonReproducirPausar = document.querySelector('.controles button.boton-re
 const botonAtras = document.querySelector('.controles button.atras');//en ese ccaso primero se busca en la clase .controles, y luego se busca un boton que tenla la clase indicada, boton.clase, junto
 const botonAdelante = document.querySelector('.controles button.siguiente');
 
+let previousTitle = document.title;
+
+window.addEventListener('blur', function(){
+    previousTitle = document.title;
+    document.title = canciones[IndiceCancionActual].titulo;
+});
+
+window.addEventListener('focus', function(){
+    document.title = previousTitle;
+});
+
 const canciones = [ //se hace en un array, un array es como una lista en python
     {
         titulo :'Smells Like Teen Spirit',
@@ -78,6 +89,12 @@ cancion.addEventListener('timeupdate', function(){
     if(!cancion.paused){
         progreso.value = cancion.currentTime; //para que el circulo del input progreso avance al ritmo del la cancion
     }
+});
+
+cancion.addEventListener('ended', function(){ //evento propio de js, cuando la cancion acabe se desplaza por su cuenta hacia adelante
+    IndiceCancionActual = (IndiceCancionActual + 1) % canciones.length;
+    actualizarInfoCancion();
+    reproducirCancion();
 });
 
 progreso.addEventListener('input', function(){
